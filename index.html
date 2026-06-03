@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sylvie Cleuziou — Hypnocoach · Éclore pour révéler votre plein potentiel</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fond: #fdf0ee;
+  --fond2: #fce8e8;
+  --rose-pale: #f5c8c8;
+  --rose-moyen: #e8a0a8;
+  --rose-vif: #c0385a;
+  --rose-texte: #d04070;
+  --bordeaux: #7d1a38;
+  --or: #c8903a;
+  --or-clair: #e8c878;
+  --or-pale: #f5e8c0;
+  --vert-sauge: #8a9a68;
+  --texte: #3a1a28;
+  --texte-doux: #7a4858;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--fond);
+  font-family: 'Quicksand', sans-serif;
+  color: var(--texte);
+  overflow-x: hidden;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(253,240,238,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200,144,58,0.2);
+  padding: 14px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.7rem; color: var(--bordeaux);
+}
+.nav-logo span {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.6rem; color: var(--rose-texte);
+  letter-spacing: 3px; text-transform: uppercase;
+  display: block; margin-top: -4px;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+.nav-links a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; color: var(--texte-doux);
+  text-decoration: none;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 1px; background: var(--or);
+  transform: scaleX(0); transition: transform 0.3s;
+}
+.nav-links a:hover { color: var(--bordeaux); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--rose-vif), var(--bordeaux)) !important;
+  color: white !important; padding: 9px 22px; border-radius: 30px;
+  font-family: 'Quicksand', sans-serif !important;
+  font-size: 0.75rem !important; letter-spacing: 1.5px !important;
+  text-transform: uppercase; font-weight: 600;
+}
+.nav-cta::after { display: none !important; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 120px 40px 60px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fdf5f0 0%, #fce8e8 40%, #fdf0ee 100%);
+}
+/* Vague rose bas hero */
+.hero::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0; right: 0; height: 120px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%23fdf0ee' d='M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z'/%3E%3C/svg%3E") no-repeat bottom;
+  background-size: cover; z-index: 3;
+}
+/* Logo filigrane */
+.hero-filigrane {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 700px;
+  background: url('logo.png') center/contain no-repeat;
+  opacity: 0.06; pointer-events: none; z-index: 0;
+  animation: pulse-soft 6s ease-in-out infinite;
+}
+/* Visuel ambiance coins */
+.hero-visuel-tl {
+  position: absolute; top: 60px; left: -30px;
+  width: 320px; height: 320px;
+  background: url('visuel_ambiance.png') center/cover no-repeat;
+  opacity: 0.35; pointer-events: none; z-index: 1;
+  border-radius: 0 0 50% 0;
+  mask-image: radial-gradient(ellipse at top left, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at top left, black 30%, transparent 75%);
+}
+.hero-visuel-tr {
+  position: absolute; top: 60px; right: -30px;
+  width: 300px; height: 300px;
+  background: url('visuel_ambiance.png') right center/cover no-repeat;
+  opacity: 0.3; pointer-events: none; z-index: 1;
+  transform: scaleX(-1);
+  mask-image: radial-gradient(ellipse at top right, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at top right, black 30%, transparent 75%);
+}
+.hero-visuel-br {
+  position: absolute; bottom: 80px; right: -20px;
+  width: 260px; height: 260px;
+  background: url('visuel_ambiance.png') bottom right/cover no-repeat;
+  opacity: 0.25; pointer-events: none; z-index: 1;
+  mask-image: radial-gradient(ellipse at bottom right, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at bottom right, black 30%, transparent 70%);
+}
+.hero-content {
+  position: relative; z-index: 2; max-width: 760px;
+}
+.hero-logo-img {
+  width: 220px; height: 220px; object-fit: contain;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 8px 28px rgba(192,56,90,0.18));
+  animation: fadeUp 1s ease 0.2s both;
+}
+.hero-nom {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; color: var(--rose-texte);
+  letter-spacing: 5px; text-transform: uppercase; margin-bottom: 4px;
+  animation: fadeUp 1s ease 0.3s both;
+}
+.hero-titre {
+  font-family: 'Great Vibes', cursive;
+  font-size: 4.2rem; color: var(--bordeaux);
+  line-height: 1.1; margin-bottom: 6px;
+  animation: fadeUp 1s ease 0.4s both;
+}
+.hero-sep {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; margin: 16px auto;
+  animation: fadeUp 1s ease 0.5s both;
+}
+.hero-sep-line {
+  width: 70px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--or));
+}
+.hero-sep-line.r { background: linear-gradient(to left, transparent, var(--or)); }
+.hero-sep-coeur { color: var(--or); font-size: 1rem; }
+.hero-slogan {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem; font-style: italic;
+  color: var(--texte-doux); line-height: 1.6; margin-bottom: 10px;
+  animation: fadeUp 1s ease 0.55s both;
+}
+.hero-soustitre {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.72rem; color: var(--or);
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 36px;
+  animation: fadeUp 1s ease 0.6s both;
+}
+.hero-btns {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 1s ease 0.75s both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--rose-vif), var(--bordeaux));
+  color: white; padding: 16px 38px; border-radius: 40px;
+  text-decoration: none; font-family: 'Quicksand', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(192,56,90,0.3);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(192,56,90,0.4); }
+.btn-secondary {
+  background: transparent; color: var(--bordeaux);
+  padding: 15px 34px; border-radius: 40px;
+  border: 1.5px solid var(--or);
+  text-decoration: none; font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; font-style: italic;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-secondary:hover { background: var(--or-pale); }
+
+/* ===== SÉPARATEUR LOTUS ===== */
+.sep-lotus {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; padding: 10px 40px; position: relative; overflow: visible;
+}
+.sep-lotus-img {
+  width: 80px; height: 80px;
+  background: url('logo.png') center/contain no-repeat;
+  opacity: 0.25; flex-shrink: 0;
+}
+.sep-lotus-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(200,144,58,0.35), transparent);
+}
+
+/* ===== COMMUN SECTIONS ===== */
+.section-tag {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.68rem; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--or); margin-bottom: 12px;
+}
+.section-titre {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem; color: var(--bordeaux);
+  margin-bottom: 18px; line-height: 1.2;
+}
+.section-texte {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; line-height: 1.9;
+  color: var(--texte-doux); max-width: 700px; margin: 0 auto 24px;
+}
+.ornement-lotus {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; margin: 20px auto;
+}
+.ornement-lotus-img {
+  width: 55px; height: 55px;
+  background: url('logo.png') center/contain no-repeat;
+  opacity: 0.22;
+}
+.ornement-lotus-line { width: 55px; height: 1px; background: var(--or); opacity: 0.4; }
+
+/* ===== INTRO ===== */
+.section-intro {
+  padding: 80px 40px; max-width: 900px; margin: 0 auto;
+  text-align: center; position: relative; overflow: hidden;
+}
+.intro-visuel-l {
+  position: absolute; left: -60px; top: 50%; transform: translateY(-50%);
+  width: 200px; height: 200px;
+  background: url('visuel_ambiance.png') left center/cover no-repeat;
+  opacity: 0.15; pointer-events: none;
+  mask-image: radial-gradient(ellipse at left, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at left, black 20%, transparent 70%);
+}
+.intro-visuel-r {
+  position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+  width: 200px; height: 200px;
+  background: url('visuel_ambiance.png') right center/cover no-repeat;
+  opacity: 0.15; pointer-events: none; transform: translateY(-50%) scaleX(-1);
+  mask-image: radial-gradient(ellipse at right, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at right, black 20%, transparent 70%);
+}
+.accent { color: var(--rose-texte); font-weight: 600; }
+
+/* ===== OUTILS ===== */
+.section-outils {
+  position: relative; overflow: hidden;
+  padding: 80px 40px;
+  background: linear-gradient(180deg, var(--fond) 0%, #fce8e8 50%, var(--fond) 100%);
+}
+.outils-filigrane {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px; height: 480px;
+  background: url('logo.png') center/contain no-repeat;
+  opacity: 0.04; pointer-events: none;
+}
+.outils-visuel-r {
+  position: absolute; right: -40px; bottom: 0;
+  width: 280px; height: 280px;
+  background: url('visuel_ambiance.png') bottom right/cover no-repeat;
+  opacity: 0.18; pointer-events: none;
+  mask-image: radial-gradient(ellipse at bottom right, black 25%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at bottom right, black 25%, transparent 70%);
+}
+.section-outils-inner { max-width: 1100px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+.outils-grid {
+  display: flex; justify-content: center;
+  flex-wrap: wrap; gap: 20px; margin-top: 44px;
+}
+.outil-card {
+  background: rgba(255,255,255,0.82);
+  border: 1px solid rgba(200,144,58,0.2);
+  border-radius: 22px; padding: 30px 24px;
+  width: 195px; text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative; overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+.outil-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(to right, var(--rose-pale), var(--or));
+}
+.outil-card:hover { transform: translateY(-7px); box-shadow: 0 14px 45px rgba(192,56,90,0.12); }
+.outil-icon { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+.outil-nom {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.4rem; color: var(--bordeaux); margin-bottom: 8px;
+}
+.outil-def-titre {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.66rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--or); margin-bottom: 7px;
+}
+.outil-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem; color: var(--texte-doux);
+  line-height: 1.65; font-style: italic;
+}
+
+/* ===== ACCOMPAGNEMENTS ===== */
+.section-accompagnements {
+  padding: 80px 40px; max-width: 1100px; margin: 0 auto; position: relative;
+}
+.accomp-visuel-tl {
+  position: absolute; top: 20px; left: -50px;
+  width: 200px; height: 200px;
+  background: url('visuel_ambiance.png') top left/cover no-repeat;
+  opacity: 0.15; pointer-events: none; transform: rotate(-10deg);
+  mask-image: radial-gradient(ellipse at top left, black 25%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at top left, black 25%, transparent 70%);
+}
+.accomp-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 22px; margin-top: 44px;
+}
+.accomp-card {
+  background: rgba(255,255,255,0.85); border-radius: 18px; padding: 26px 20px;
+  box-shadow: 0 4px 24px rgba(192,56,90,0.07);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-left: 3px solid var(--rose-pale);
+}
+.accomp-card:hover {
+  transform: translateY(-5px); box-shadow: 0 12px 40px rgba(192,56,90,0.13);
+  border-left-color: var(--rose-vif);
+}
+.accomp-emoji { font-size: 1.4rem; margin-bottom: 8px; display: block; }
+.accomp-titre {
+  font-family: 'Great Vibes', cursive; font-size: 1.3rem;
+  color: var(--bordeaux); margin-bottom: 10px;
+}
+.accomp-liste {
+  list-style: none; font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem; color: var(--texte-doux); line-height: 1.9;
+}
+.accomp-liste li::before { content: '✦ '; color: var(--or); font-size: 0.7rem; }
+
+/* ===== À PROPOS ===== */
+.section-apropos {
+  padding: 80px 40px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #fce8e8 0%, var(--fond) 100%);
+}
+.apropos-visuel-bg {
+  position: absolute; left: 0; bottom: 0;
+  width: 380px; height: 380px;
+  background: url('visuel_ambiance.png') bottom left/cover no-repeat;
+  opacity: 0.18; pointer-events: none;
+  mask-image: radial-gradient(ellipse at bottom left, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at bottom left, black 30%, transparent 70%);
+}
+.apropos-logo-bg {
+  position: absolute; bottom: -30px; right: -30px;
+  width: 340px; height: 340px;
+  background: url('logo.png') center/contain no-repeat;
+  opacity: 0.06; pointer-events: none;
+}
+.apropos-inner {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  gap: 60px; align-items: start; position: relative; z-index: 1;
+}
+.apropos-visuel { display: flex; justify-content: center; align-items: flex-start; }
+.apropos-cercle {
+  width: 400px; height: 400px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose-pale), var(--or-pale));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 16px 60px rgba(192,56,90,0.15);
+  flex-shrink: 0;
+}
+.apropos-cercle-inner {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: var(--bordeaux);
+  text-align: center; padding: 50px; line-height: 1.8;
+}
+.apropos-texte .section-titre { text-align: left; }
+.apropos-texte p {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+  line-height: 1.95; color: var(--texte-doux); margin-bottom: 16px;
+}
+.apropos-valeurs { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+.valeur-tag {
+  background: rgba(200,144,58,0.1);
+  border: 1px solid rgba(200,144,58,0.3);
+  border-radius: 20px; padding: 5px 14px;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.92rem;
+  color: var(--rose-texte); font-style: italic;
+}
+
+/* ===== TARIFS ===== */
+.section-tarifs {
+  padding: 80px 40px; text-align: center; position: relative; overflow: hidden;
+}
+.tarifs-visuel-r {
+  position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+  width: 220px; height: 220px;
+  background: url('visuel_ambiance.png') right center/cover no-repeat;
+  opacity: 0.14; pointer-events: none;
+  mask-image: radial-gradient(ellipse at right, black 25%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at right, black 25%, transparent 70%);
+}
+.tarifs-visuel-l {
+  position: absolute; left: -20px; top: 50%; transform: translateY(-50%);
+  width: 220px; height: 220px;
+  background: url('visuel_ambiance.png') left center/cover no-repeat;
+  opacity: 0.14; pointer-events: none;
+  mask-image: radial-gradient(ellipse at left, black 25%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at left, black 25%, transparent 70%);
+}
+.tarifs-grid {
+  display: flex; justify-content: center; gap: 28px;
+  flex-wrap: wrap; margin-top: 44px;
+  max-width: 700px; margin-left: auto; margin-right: auto;
+  position: relative; z-index: 1;
+}
+.tarif-card {
+  background: rgba(255,255,255,0.9); border-radius: 24px; padding: 38px 30px;
+  min-width: 250px; flex: 1; max-width: 295px;
+  box-shadow: 0 6px 32px rgba(192,56,90,0.09);
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-top: 3px solid var(--or);
+}
+.tarif-card:hover { transform: translateY(-6px); box-shadow: 0 14px 48px rgba(192,56,90,0.15); }
+.tarif-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+.tarif-titre {
+  font-family: 'Great Vibes', cursive; font-size: 1.6rem;
+  color: var(--bordeaux); margin-bottom: 8px;
+}
+.tarif-desc {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.95rem; color: var(--texte-doux); line-height: 1.6; margin-bottom: 18px;
+}
+.tarif-prix {
+  font-family: 'Quicksand', sans-serif; font-size: 2.6rem;
+  font-weight: 700; color: var(--rose-vif);
+}
+.tarif-prix span { font-size: 1rem; font-weight: 400; color: var(--texte-doux); }
+.tarif-contact {
+  font-family: 'Great Vibes', cursive; font-size: 1.55rem; color: var(--rose-vif);
+}
+.tarif-contact-detail {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.88rem; color: var(--texte-doux); margin-top: 8px; line-height: 1.9;
+}
+.tarif-badge {
+  position: absolute; top: 0; right: 16px;
+  background: linear-gradient(135deg, var(--rose-vif), var(--bordeaux));
+  color: white; font-family: 'Quicksand', sans-serif;
+  font-size: 0.62rem; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 5px 13px; border-radius: 0 0 10px 10px;
+}
+
+/* ===== MODALITÉS ===== */
+.section-modalites {
+  padding: 70px 40px; max-width: 800px; margin: 0 auto; text-align: center;
+}
+.modalites-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 22px; margin-top: 42px;
+}
+.modalite-card {
+  background: rgba(255,255,255,0.85); border-radius: 20px; padding: 34px 26px;
+  box-shadow: 0 4px 24px rgba(192,56,90,0.07); transition: transform 0.3s;
+}
+.modalite-card:hover { transform: translateY(-4px); }
+.modalite-icon { font-size: 1.9rem; margin-bottom: 12px; display: block; }
+.modalite-titre {
+  font-family: 'Great Vibes', cursive; font-size: 1.4rem;
+  color: var(--bordeaux); margin-bottom: 8px;
+}
+.modalite-texte {
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  color: var(--texte-doux); line-height: 1.65; font-style: italic;
+}
+
+/* ===== CTA ===== */
+.section-cta {
+  background: linear-gradient(135deg, var(--rose-vif) 0%, var(--bordeaux) 100%);
+  padding: 90px 40px; text-align: center; position: relative; overflow: hidden;
+}
+.cta-filigrane {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px; height: 400px;
+  background: url('logo.png') center/contain no-repeat;
+  opacity: 0.08; pointer-events: none;
+  filter: brightness(10);
+}
+.cta-visuel-l {
+  position: absolute; left: -30px; bottom: 0;
+  width: 260px; height: 260px;
+  background: url('visuel_ambiance.png') bottom left/cover no-repeat;
+  opacity: 0.15; pointer-events: none;
+  filter: brightness(1.4) saturate(0.5);
+  mask-image: radial-gradient(ellipse at bottom left, black 25%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at bottom left, black 25%, transparent 70%);
+}
+.cta-visuel-r {
+  position: absolute; right: -30px; top: 0;
+  width: 260px; height: 260px;
+  background: url('visuel_ambiance.png') top right/cover no-repeat;
+  opacity: 0.12; pointer-events: none; transform: scaleX(-1);
+  filter: brightness(1.4) saturate(0.5);
+  mask-image: radial-gradient(ellipse at top right, black 25%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at top right, black 25%, transparent 70%);
+}
+.section-cta h2 {
+  font-family: 'Great Vibes', cursive; font-size: 3.5rem;
+  color: white; margin-bottom: 14px; position: relative; z-index: 1;
+}
+.section-cta > p {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+  color: rgba(255,255,255,0.88); margin-bottom: 34px;
+  font-style: italic; position: relative; z-index: 1;
+}
+.btn-blanc {
+  background: white; color: var(--rose-vif);
+  padding: 16px 44px; border-radius: 40px;
+  text-decoration: none; font-family: 'Quicksand', sans-serif;
+  font-size: 0.82rem; letter-spacing: 2px;
+  text-transform: uppercase; font-weight: 700;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: inline-block; position: relative; z-index: 1;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.btn-blanc:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+.cta-rdv-note {
+  margin-top: 16px; font-size: 0.8rem;
+  color: rgba(255,255,255,0.65);
+  font-family: 'Quicksand', sans-serif;
+  letter-spacing: 1px; position: relative; z-index: 1;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--bordeaux); color: rgba(255,255,255,0.7);
+  padding: 48px 40px; text-align: center; position: relative; overflow: hidden;
+}
+.footer-filigrane {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px; height: 200px;
+  background: url('logo.png') center/contain no-repeat;
+  opacity: 0.07; pointer-events: none;
+  filter: brightness(10);
+}
+.footer-logo {
+  font-family: 'Great Vibes', cursive; font-size: 2rem;
+  color: white; margin-bottom: 4px; position: relative; z-index: 1;
+}
+.footer-slogan {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.95rem; color: var(--or-clair); margin-bottom: 22px;
+  position: relative; z-index: 1;
+}
+.footer-links {
+  display: flex; justify-content: center; gap: 24px;
+  flex-wrap: wrap; margin-bottom: 18px; position: relative; z-index: 1;
+}
+.footer-links a {
+  color: rgba(255,255,255,0.5); text-decoration: none;
+  font-family: 'Quicksand', sans-serif; font-size: 0.76rem;
+  letter-spacing: 1px; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--or-clair); }
+.footer-copy {
+  font-size: 0.72rem; color: rgba(255,255,255,0.28);
+  font-family: 'Quicksand', sans-serif; position: relative; z-index: 1;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.05; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.09; transform: translate(-50%, -50%) scale(1.03); }
+}
+
+
+/* ===== FICHES ACCOMPAGNEMENTS ===== */
+.fiches-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.fiche-card {
+  position: relative; border-radius: 16px; overflow: hidden;
+  cursor: pointer; aspect-ratio: 3/4;
+  box-shadow: 0 4px 20px rgba(192,56,90,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.fiche-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(192,56,90,0.2); }
+.fiche-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+.fiche-card:hover img { transform: scale(1.04); }
+.fiche-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(125,26,56,0.85) 0%, transparent 100%);
+  padding: 30px 14px 14px;
+  color: white; font-family: 'Quicksand', sans-serif;
+  font-size: 0.78rem; font-weight: 600; text-align: center;
+}
+.fiche-large { max-width: 380px; width: 100%; aspect-ratio: 1/1; }
+.fiche-placeholder {
+  background: linear-gradient(135deg, var(--fond2), #fce8e8);
+  border: 1.5px dashed rgba(192,56,90,0.25);
+  display: flex; align-items: center; justify-content: center;
+  cursor: default;
+}
+.fiche-placeholder:hover { transform: none !important; }
+.fiche-placeholder-inner { text-align: center; padding: 20px; }
+.fiche-nom { font-family: 'Great Vibes', cursive; font-size: 1.3rem; color: var(--bordeaux); margin-top: 10px; line-height: 1.3; }
+.fiche-sous { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.88rem; color: var(--texte-doux); margin-top: 8px; line-height: 1.5; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero-titre { font-size: 3rem; }
+  .hero-visuel-tl, .hero-visuel-tr, .hero-visuel-br { display: none; }
+  .accomp-grid { grid-template-columns: 1fr; }
+  .apropos-inner { grid-template-columns: 1fr; }
+  .modalites-grid { grid-template-columns: 1fr; }
+  .tarifs-grid { flex-direction: column; align-items: center; }
+  .apropos-cercle { width: 260px; height: 260px; }
+  .intro-visuel-l, .intro-visuel-r { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sylvie Cleuziou<span>Hypnocoach</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#">À propos</a></li>
+    <li><a href="#">Mon approche</a></li>
+    <li><a href="#">Accompagnements</a></li>
+    <li><a href="#">Tarifs</a></li>
+    <li><a href="#" class="nav-cta">Prendre RDV</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-filigrane"></div>
+  <div class="hero-visuel-tl"></div>
+  <div class="hero-visuel-tr"></div>
+  <div class="hero-visuel-br"></div>
+  <div class="hero-content">
+    <img src="logo.png" alt="Logo Sylvie Cleuziou Hypnocoach" class="hero-logo-img"/>
+    <p class="hero-nom">Sylvie Cleuziou</p>
+    <h1 class="hero-titre">Hypnocoach</h1>
+    <div class="hero-sep">
+      <span class="hero-sep-line"></span>
+      <span class="hero-sep-coeur">✦</span>
+      <span class="hero-sep-line r"></span>
+    </div>
+    <p class="hero-slogan">Éclore pour révéler votre plein potentiel</p>
+    <p class="hero-soustitre">Hypnose · Coaching · PNL · EFT · Hypno-tapping</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Prêt·e à éclore ?</a>
+      <a href="#" class="btn-secondary">Découvrir mon approche</a>
+    </div>
+  </div>
+</section>
+
+<!-- SÉPARATEUR -->
+<div class="sep-lotus"><div class="sep-lotus-line"></div><div class="sep-lotus-img"></div><div class="sep-lotus-line"></div></div>
+
+<!-- INTRO -->
+<section class="section-intro">
+  <div class="intro-visuel-l"></div>
+  <div class="intro-visuel-r"></div>
+  <p class="section-tag">Mon accompagnement</p>
+  <h2 class="section-titre">Chaque personne est unique</h2>
+  <div class="ornement-lotus">
+    <div class="ornement-lotus-line"></div>
+    <div class="ornement-lotus-img"></div>
+    <div class="ornement-lotus-line"></div>
+  </div>
+  <p class="section-texte">
+    Je crois profondément que chaque personne possède en elle les ressources nécessaires pour évoluer et avancer. Parfois, certains événements de vie, émotions ou croyances viennent freiner ce mouvement.
+  </p>
+  <p class="section-texte">
+    Mon rôle est de vous accompagner avec <span class="accent">écoute</span>, <span class="accent">bienveillance</span> et <span class="accent">authenticité</span> afin de vous aider à retrouver vos propres ressources et avancer vers un <span class="accent">mieux-être durable</span>.
+  </p>
+</section>
+
+<!-- SÉPARATEUR -->
+<div class="sep-lotus"><div class="sep-lotus-line"></div><div class="sep-lotus-img"></div><div class="sep-lotus-line"></div></div>
+
+<!-- OUTILS -->
+<section class="section-outils">
+  <div class="outils-filigrane"></div>
+  <div class="outils-visuel-r"></div>
+  <div class="section-outils-inner">
+    <p class="section-tag">Mes outils</p>
+    <h2 class="section-titre">Une approche globale et personnalisée</h2>
+    <div class="ornement-lotus">
+      <div class="ornement-lotus-line"></div>
+      <div class="ornement-lotus-img"></div>
+      <div class="ornement-lotus-line"></div>
+    </div>
+    <div class="outils-grid">
+      <div class="outil-card">
+        <span class="outil-icon">🌀</span>
+        <div class="outil-nom">Hypnose</div>
+        <div class="outil-def-titre">Qu'est-ce que c'est ?</div>
+        <div class="outil-desc">Un état naturel de conscience modifiée qui permet d'accéder aux ressources de l'inconscient pour accompagner des changements profonds et durables.</div>
+      </div>
+      <div class="outil-card">
+        <span class="outil-icon">🎯</span>
+        <div class="outil-nom">Coaching</div>
+        <div class="outil-def-titre">Qu'est-ce que c'est ?</div>
+        <div class="outil-desc">Un accompagnement orienté vers l'action et les solutions : clarifier vos objectifs, lever les freins et passer à l'action avec confiance et clarté.</div>
+      </div>
+      <div class="outil-card">
+        <span class="outil-icon">🧠</span>
+        <div class="outil-nom">PNL</div>
+        <div class="outil-def-titre">Qu'est-ce que c'est ?</div>
+        <div class="outil-desc">La Programmation Neuro-Linguistique : transformer les croyances limitantes et les schémas de pensée pour développer de nouveaux comportements positifs.</div>
+      </div>
+      <div class="outil-card">
+        <span class="outil-icon">🤲</span>
+        <div class="outil-nom">EFT</div>
+        <div class="outil-def-titre">Qu'est-ce que c'est ?</div>
+        <div class="outil-desc">L'Emotional Freedom Technique : libération émotionnelle par la stimulation de points d'acupuncture pour apaiser le stress et les émotions bloquées.</div>
+      </div>
+      <div class="outil-card">
+        <span class="outil-icon">✨</span>
+        <div class="outil-nom">Hypno-Tapping</div>
+        <div class="outil-def-titre">Qu'est-ce que c'est ?</div>
+        <div class="outil-desc">Une approche combinant la puissance de l'hypnose et le tapping pour libérer les blocages profonds et ancrer de nouvelles ressources durablement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SÉPARATEUR -->
+<div class="sep-lotus"><div class="sep-lotus-line"></div><div class="sep-lotus-img"></div><div class="sep-lotus-line"></div></div>
+
+<!-- ACCOMPAGNEMENTS -->
+<section class="section-accompagnements">
+  <div style="text-align:center;">
+    <p class="section-tag">Je peux vous accompagner sur</p>
+    <h2 class="section-titre">Vos problématiques</h2>
+    <div class="ornement-lotus">
+      <div class="ornement-lotus-line"></div>
+      <div class="ornement-lotus-img"></div>
+      <div class="ornement-lotus-line"></div>
+    </div>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--texte-doux);margin-bottom:36px;">Cliquez sur une thématique pour en savoir plus</p>
+  </div>
+
+  <!-- Carte vue d'ensemble -->
+  <div style="display:flex;justify-content:center;margin-bottom:28px;">
+    <div class="fiche-card fiche-large" onclick="ouvrirFiche('carte d'accompagnement.png')">
+      <img src="carte d'accompagnement.png" alt="Vue d'ensemble"/>
+      <div class="fiche-overlay"><span>🗺 Vue d'ensemble de mes accompagnements</span></div>
+    </div>
+  </div>
+
+  <!-- Grille fiches -->
+  <div class="fiches-grid">
+    <div class="fiche-card" onclick="ouvrirFiche('accp_stress.png')">
+      <img src="accp_stress.png" alt="Stress et anxiété"/>
+      <div class="fiche-overlay"><span>Gestion du stress &amp; anxiété</span></div>
+    </div>
+    <div class="fiche-card" onclick="ouvrirFiche('accomp_confiance.png')">
+      <img src="accomp_confiance.png" alt="Confiance en soi"/>
+      <div class="fiche-overlay"><span>Confiance &amp; estime de soi</span></div>
+    </div>
+    <div class="fiche-card" onclick="ouvrirFiche('phobies d'accompagnement.png')">
+      <img src="phobies d'accompagnement.png" alt="Phobies et peurs"/>
+      <div class="fiche-overlay"><span>Phobies &amp; peurs</span></div>
+    </div>
+    <div class="fiche-card" onclick="ouvrirFiche('accomp_deuil.png')">
+      <img src="accomp_deuil.png" alt="Deuil et séparation"/>
+      <div class="fiche-overlay"><span>Deuil &amp; séparation</span></div>
+    </div>
+    <div class="fiche-card" onclick="ouvrirFiche('accup_addictions.png')">
+      <img src="accup_addictions.png" alt="Addictions"/>
+      <div class="fiche-overlay"><span>Addictions</span></div>
+    </div>
+    <div class="fiche-card" onclick="ouvrirFiche('accomp_tabac.png')">
+      <img src="accomp_tabac.png" alt="Arrêt du tabac"/>
+      <div class="fiche-overlay"><span>Arrêt du tabac</span></div>
+    </div>
+    <div class="fiche-card" onclick="ouvrirFiche('préparation_comp.png')">
+      <img src="préparation_comp.png" alt="Préparation mentale"/>
+      <div class="fiche-overlay"><span>Préparation mentale</span></div>
+    </div>
+    <div class="fiche-card" onclick="ouvrirFiche('accp_allergies.png')">
+      <img src="accp_allergies.png" alt="Gestion des allergies"/>
+      <div class="fiche-overlay"><span>Gestion des inconforts liés aux allergies</span></div>
+    </div>
+    <div class="fiche-card fiche-placeholder">
+      <div class="fiche-placeholder-inner">
+        <span style="font-size:2rem;">💊</span>
+        <div class="fiche-nom">Meilleure gestion de la douleur</div>
+        <div class="fiche-sous">Apaiser les douleurs physiques et émotionnelles</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:32px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--texte-doux);">
+    Chaque accompagnement est personnalisé, dans le respect de votre rythme, de votre histoire et de vos objectifs. 🌸
+  </p>
+</section>
+
+<!-- MODALE -->
+<div id="modale-fiche" onclick="fermerFiche()" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(60,10,20,0.78);z-index:1000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);">
+  <div onclick="event.stopPropagation()" style="position:relative;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,0.35);">
+    <button onclick="fermerFiche()" style="position:sticky;top:10px;float:right;margin:10px 10px 0 0;background:var(--bordeaux);color:white;border:none;border-radius:50%;width:36px;height:36px;font-size:1rem;cursor:pointer;z-index:10;line-height:1;">✕</button>
+    <img id="modale-img" src="" alt="" style="width:100%;border-radius:18px;display:block;"/>
+  </div>
+</div>
+
+<!-- SÉPARATEUR -->
+<div class="sep-lotus"><div class="sep-lotus-line"></div><div class="sep-lotus-img"></div><div class="sep-lotus-line"></div></div>
+
+<!-- À PROPOS -->
+<section class="section-apropos">
+  <div class="apropos-visuel-bg"></div>
+  <div class="apropos-logo-bg"></div>
+  <div class="apropos-inner">
+    <div class="apropos-visuel">
+      <div class="apropos-cercle">
+        <div class="apropos-cercle-inner">
+          <p style="font-size:2.2rem;margin-bottom:10px;">🌸</p>
+          <p><em>« Aucune blessure n'est irréversible. On peut transformer ses blessures en force. »</em></p>
+          <p style="font-size:0.78rem;margin-top:14px;color:var(--rose-texte);font-family:'Quicksand',sans-serif;letter-spacing:2px;text-transform:uppercase;">— Guillaume Musso</p>
+        </div>
+      </div>
+    </div>
+    <div class="apropos-texte">
+      <p class="section-tag">À propos</p>
+      <h2 class="section-titre">Sylvie Cleuziou</h2>
+      <div class="ornement-lotus" style="justify-content:flex-start;margin-left:0;">
+        <div class="ornement-lotus-line"></div>
+        <div class="ornement-lotus-img"></div>
+      </div>
+      <p>Après une carrière de 17 ans dans le domaine de la comptabilité, des problèmes de santé et un épuisement physique et psychologique, m'ont amené à m'interroger profondément sur le sens que je souhaitais donner à ma vie professionnelle.</p>
+      <p>Depuis une dizaine d'années déjà, je suis passionnée par tout ce qui touche à la <span class="accent">psychologie</span>, au <span class="accent">bien-être</span> et aux différentes <span class="accent">approches thérapeutiques</span>.</p>
+      <p>J'ai entrepris un bilan de compétences en 2023 qui a révélé que les métiers de l'accompagnement correspondaient davantage à ma personnalité, à mes valeurs humaines et à mes aspirations profondes.</p>
+      <p>Mon propre chemin de reconstruction personnelle m'a amenée à explorer de nombreuses approches : psychothérapie, TCC, EMDR, travail sur la blessure d'abandon, la dépendance affective, des séances de caisson à résonance sonore, des soins énergétiques... Mon histoire personnelle pleine de <span class="accent">résilience</span> a profondément renforcé mon envie d'aider à mon tour.</p>
+      <p>C'est dans cette dynamique que j'ai suivi une formation en psychopathologie ainsi qu'une formation d'un an en hypnose, coaching, PNL, EFT et Hypno-tapping.</p>
+      <p>Aujourd'hui, j'accompagne les personnes avec <span class="accent">bienveillance</span>, écoute et respect du rythme de chacun, dans un cadre sécurisant et sans jugement.</p>
+      <div class="apropos-valeurs">
+        <span class="valeur-tag">Bienveillance</span>
+        <span class="valeur-tag">Écoute</span>
+        <span class="valeur-tag">Authenticité</span>
+        <span class="valeur-tag">Sans jugement</span>
+        <span class="valeur-tag">À votre rythme</span>
+        <span class="valeur-tag">Résilience</span>
+      </div>
+      <a href="#" class="btn-secondary" style="display:inline-block;margin-top:26px;">En savoir plus sur mon parcours</a>
+    </div>
+  </div>
+</section>
+
+<!-- SÉPARATEUR -->
+<div class="sep-lotus"><div class="sep-lotus-line"></div><div class="sep-lotus-img"></div><div class="sep-lotus-line"></div></div>
+
+<!-- TARIFS -->
+<section class="section-tarifs">
+  <div class="tarifs-visuel-l"></div>
+  <div class="tarifs-visuel-r"></div>
+  <p class="section-tag">Investissement</p>
+  <h2 class="section-titre">Tarifs</h2>
+  <div class="ornement-lotus">
+    <div class="ornement-lotus-line"></div>
+    <div class="ornement-lotus-img"></div>
+    <div class="ornement-lotus-line"></div>
+  </div>
+  <div class="tarifs-grid">
+    <div class="tarif-card">
+      <div class="tarif-badge">Partout en France</div>
+      <span class="tarif-icon">💻</span>
+      <div class="tarif-titre">Séance en visio</div>
+      <div class="tarif-desc">Depuis le confort de votre domicile, partout en France et à l'international</div>
+      <div class="tarif-prix">70€ <span>/ séance</span></div>
+      <a href="#" style="display:inline-block;margin-top:18px;background:linear-gradient(135deg,var(--rose-vif),var(--bordeaux));color:white;padding:11px 26px;border-radius:30px;text-decoration:none;font-family:'Quicksand',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;position:relative;z-index:2;">💳 Régler votre séance</a>
+    </div>
+    <div class="tarif-card">
+      <span class="tarif-icon">🚗</span>
+      <div class="tarif-titre">À domicile</div>
+      <div class="tarif-desc">Je me déplace chez vous pour un accompagnement dans votre environnement</div>
+      <div class="tarif-contact">Me contacter</div>
+      <div class="tarif-contact-detail">📧 Mail<br>📞 Téléphone<br>💬 WhatsApp</div>
+    </div>
+  </div>
+  <p style="margin-top:28px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:var(--texte-doux);position:relative;z-index:1;">
+    Rdv d'orientation de 20 minutes offert
+  </p>
+</section>
+
+<!-- SÉPARATEUR -->
+<div class="sep-lotus"><div class="sep-lotus-line"></div><div class="sep-lotus-img"></div><div class="sep-lotus-line"></div></div>
+
+<!-- MODALITÉS -->
+<section class="section-modalites">
+  <p class="section-tag">Les séances</p>
+  <h2 class="section-titre">Comment se déroule un accompagnement ?</h2>
+  <div class="ornement-lotus">
+    <div class="ornement-lotus-line"></div>
+    <div class="ornement-lotus-img"></div>
+    <div class="ornement-lotus-line"></div>
+  </div>
+  <div class="modalites-grid">
+    <div class="modalite-card">
+      <span class="modalite-icon">💻</span>
+      <div class="modalite-titre">En visio</div>
+      <div class="modalite-texte">Depuis le confort de votre domicile, partout en France et à l'international</div>
+    </div>
+    <div class="modalite-card">
+      <span class="modalite-icon">🚗</span>
+      <div class="modalite-titre">À domicile</div>
+      <div class="modalite-texte">Je me déplace chez vous pour certaines situations particulières</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-cta">
+  <div class="cta-filigrane"></div>
+  <div class="cta-visuel-l"></div>
+  <div class="cta-visuel-r"></div>
+  <h2>Prêt·e à éclore ?</h2>
+  <p>Commençons ensemble votre chemin vers un mieux-être durable</p>
+  <a href="#" class="btn-blanc">Prendre rendez-vous</a>
+  <p class="cta-rdv-note">Rdv d'orientation de 20 minutes offert</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-filigrane"></div>
+  <div class="footer-logo">Sylvie Cleuziou · Hypnocoach</div>
+  <div class="footer-slogan">Éclore pour révéler votre plein potentiel</div>
+  <div class="footer-links">
+    <a href="#">Accueil</a><a href="#">À propos</a><a href="#">Mon approche</a>
+    <a href="#">Accompagnements</a><a href="#">Tarifs</a>
+    <a href="#">Prise de RDV</a><a href="#">Mentions légales</a>
+  </div>
+  <div class="footer-copy">© 2025 Sylvie Cleuziou · Hypnocoach · Tous droits réservés</div>
+</footer>
+
+
+<script>
+function ouvrirFiche(src) {
+  document.getElementById('modale-img').src = src;
+  var m = document.getElementById('modale-fiche');
+  m.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function fermerFiche() {
+  document.getElementById('modale-fiche').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') fermerFiche(); });
+</script>
+</body>
+</html>
